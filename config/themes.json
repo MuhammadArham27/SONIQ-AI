@@ -1,0 +1,1233 @@
+{
+  "base_colours": {
+    "Bubblegum": "#FFB3D1",
+    "Lavender mist": "#C9B6FF",
+    "Mint cream": "#B8F2D8",
+    "Peach fizz": "#FFCBA4",
+    "Sage": "#8A9A7B",
+    "Clay rose": "#B5838D",
+    "Cocoa": "#6F4E37",
+    "Amethyst": "#7B4FB3",
+    "Antique gold": "#D4A843",
+    "Dusty pink": "#E8899B",
+    "Teal wave": "#1F6F78",
+    "Cream paper": "#FFF0CC",
+    "Glacier blue": "#60A5FA",
+    "Frost violet": "#A78BFA",
+    "Orchid glow": "#F0ABFC"
+  },
+  "themes": {
+    "candy-bloom": {
+      "name": "Candy Bloom",
+      "description": "Candy Bloom \u00b7 soft surfaces",
+      "recommended_language": "K-pop",
+      "background_style": "mesh",
+      "shape": "soft",
+      "fonts": "system-ui, Noto Sans, Noto Sans Arabic, Noto Sans Telugu, Noto Sans Devanagari, Noto Sans KR, sans-serif",
+      "colours": [
+        "Bubblegum",
+        "Lavender mist",
+        "Orchid glow",
+        "Peach fizz"
+      ],
+      "schemes": {
+        "light": {
+          "bg": {
+            "hex": "#FFF0CC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "bg-alt": {
+            "hex": "#F9E9D2",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "surface": {
+            "hex": "#FBF9F4",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "surface-raised": {
+            "hex": "#F6F2EA",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "border": {
+            "hex": "#772244",
+            "is_derived": true,
+            "adjusted_from": "Bubblegum"
+          },
+          "text": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "text-muted": {
+            "hex": "#604939",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "accent": {
+            "hex": "#FFB3D1",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#F0ABFC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#772244",
+            "is_derived": true,
+            "adjusted_from": "Bubblegum"
+          },
+          "success": {
+            "hex": "#29646B",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#6B5729",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#6B2935",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#FFE7CD",
+            "is_derived": true,
+            "adjusted_from": "Bubblegum"
+          },
+          "merge-b": {
+            "hex": "#F7E8D3",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "merge-c": {
+            "hex": "#FDE6D3",
+            "is_derived": true,
+            "adjusted_from": "Orchid glow"
+          }
+        },
+        "dark": {
+          "bg": {
+            "hex": "#191221",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "bg-alt": {
+            "hex": "#2E263C",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "surface": {
+            "hex": "#251D30",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "surface-raised": {
+            "hex": "#312640",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "border": {
+            "hex": "#D9A6BA",
+            "is_derived": true,
+            "adjusted_from": "Bubblegum"
+          },
+          "text": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "text-muted": {
+            "hex": "#BCB6CE",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "accent": {
+            "hex": "#C9B6FF",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#F0ABFC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#D9A6BA",
+            "is_derived": true,
+            "adjusted_from": "Bubblegum"
+          },
+          "success": {
+            "hex": "#A6D8DD",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#DDCDA6",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#DDA6B1",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#39293A",
+            "is_derived": true,
+            "adjusted_from": "Bubblegum"
+          },
+          "merge-b": {
+            "hex": "#322940",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "merge-c": {
+            "hex": "#372740",
+            "is_derived": true,
+            "adjusted_from": "Orchid glow"
+          }
+        }
+      }
+    },
+    "sage-cottage": {
+      "name": "Sage Cottage",
+      "description": "Sage Cottage \u00b7 paper surfaces",
+      "recommended_language": "Other",
+      "background_style": "glass",
+      "shape": "paper",
+      "fonts": "system-ui, Noto Sans, Noto Sans Arabic, Noto Sans Telugu, Noto Sans Devanagari, Noto Sans KR, sans-serif",
+      "colours": [
+        "Sage",
+        "Mint cream",
+        "Antique gold",
+        "Cocoa"
+      ],
+      "schemes": {
+        "light": {
+          "bg": {
+            "hex": "#FFF0CC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "bg-alt": {
+            "hex": "#F6F0CD",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          },
+          "surface": {
+            "hex": "#FBF9F4",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "surface-raised": {
+            "hex": "#F6F2EA",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "border": {
+            "hex": "#4B7722",
+            "is_derived": true,
+            "adjusted_from": "Sage"
+          },
+          "text": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "text-muted": {
+            "hex": "#604939",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "accent": {
+            "hex": "#8A9A7B",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#D4A843",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#4B7722",
+            "is_derived": true,
+            "adjusted_from": "Sage"
+          },
+          "success": {
+            "hex": "#29646B",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#6B5729",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#6B2935",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#EFE4C1",
+            "is_derived": true,
+            "adjusted_from": "Sage"
+          },
+          "merge-b": {
+            "hex": "#F5F0CE",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          },
+          "merge-c": {
+            "hex": "#F9E6B9",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          }
+        },
+        "dark": {
+          "bg": {
+            "hex": "#211812",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "bg-alt": {
+            "hex": "#33322A",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          },
+          "surface": {
+            "hex": "#30251D",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "surface-raised": {
+            "hex": "#403126",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "border": {
+            "hex": "#BED9A6",
+            "is_derived": true,
+            "adjusted_from": "Sage"
+          },
+          "text": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "text-muted": {
+            "hex": "#BCB6CE",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "accent": {
+            "hex": "#B8F2D8",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#D4A843",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#BED9A6",
+            "is_derived": true,
+            "adjusted_from": "Sage"
+          },
+          "success": {
+            "hex": "#A6D8DD",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#DDCDA6",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#DDA6B1",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#302A21",
+            "is_derived": true,
+            "adjusted_from": "Sage"
+          },
+          "merge-b": {
+            "hex": "#36372E",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          },
+          "merge-c": {
+            "hex": "#3A2C19",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          }
+        }
+      }
+    },
+    "rose-clay-vintage": {
+      "name": "Rose Clay Vintage",
+      "description": "Rose Clay Vintage \u00b7 retro surfaces",
+      "recommended_language": "Hindi",
+      "background_style": "mesh",
+      "shape": "retro",
+      "fonts": "system-ui, Noto Sans, Noto Sans Arabic, Noto Sans Telugu, Noto Sans Devanagari, Noto Sans KR, sans-serif",
+      "colours": [
+        "Clay rose",
+        "Dusty pink",
+        "Antique gold",
+        "Cocoa"
+      ],
+      "schemes": {
+        "light": {
+          "bg": {
+            "hex": "#FFF0CC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "bg-alt": {
+            "hex": "#FCE4C6",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "surface": {
+            "hex": "#FBF9F4",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "surface-raised": {
+            "hex": "#F6F2EA",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "border": {
+            "hex": "#772233",
+            "is_derived": true,
+            "adjusted_from": "Clay rose"
+          },
+          "text": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "text-muted": {
+            "hex": "#604939",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "accent": {
+            "hex": "#B5838D",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#D4A843",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#772233",
+            "is_derived": true,
+            "adjusted_from": "Clay rose"
+          },
+          "success": {
+            "hex": "#29646B",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#6B5729",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#6B2935",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#F5E1C3",
+            "is_derived": true,
+            "adjusted_from": "Clay rose"
+          },
+          "merge-b": {
+            "hex": "#FCE2C5",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-c": {
+            "hex": "#F9E6B9",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          }
+        },
+        "dark": {
+          "bg": {
+            "hex": "#211812",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "bg-alt": {
+            "hex": "#392622",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "surface": {
+            "hex": "#30251D",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "surface-raised": {
+            "hex": "#403126",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "border": {
+            "hex": "#D9A6B0",
+            "is_derived": true,
+            "adjusted_from": "Clay rose"
+          },
+          "text": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "text-muted": {
+            "hex": "#BCB6CE",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "accent": {
+            "hex": "#E8899B",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#D4A843",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#D9A6B0",
+            "is_derived": true,
+            "adjusted_from": "Clay rose"
+          },
+          "success": {
+            "hex": "#A6D8DD",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#DDCDA6",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#DDA6B1",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#362723",
+            "is_derived": true,
+            "adjusted_from": "Clay rose"
+          },
+          "merge-b": {
+            "hex": "#3D2825",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-c": {
+            "hex": "#3A2C19",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          }
+        }
+      }
+    },
+    "teal-oasis": {
+      "name": "Teal Oasis",
+      "description": "Teal Oasis \u00b7 geometric surfaces",
+      "recommended_language": "Arabic",
+      "background_style": "spotlight",
+      "shape": "geometric",
+      "fonts": "system-ui, Noto Sans, Noto Sans Arabic, Noto Sans Telugu, Noto Sans Devanagari, Noto Sans KR, sans-serif",
+      "colours": [
+        "Teal wave",
+        "Antique gold",
+        "Mint cream",
+        "Peach fizz"
+      ],
+      "schemes": {
+        "light": {
+          "bg": {
+            "hex": "#FFF0CC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "bg-alt": {
+            "hex": "#FAE7BC",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "surface": {
+            "hex": "#FBF9F4",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "surface-raised": {
+            "hex": "#F6F2EA",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "border": {
+            "hex": "#226E77",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "text": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "text-muted": {
+            "hex": "#604939",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "accent": {
+            "hex": "#1F6F78",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "highlight": {
+            "hex": "#B8F2D8",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#226E77",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "success": {
+            "hex": "#29646B",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#6B5729",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#6B2935",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#E0DEC0",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "merge-b": {
+            "hex": "#F9E6B9",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "merge-c": {
+            "hex": "#F5F0CE",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          }
+        },
+        "dark": {
+          "bg": {
+            "hex": "#122021",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "bg-alt": {
+            "hex": "#293025",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "surface": {
+            "hex": "#1D2E30",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "surface-raised": {
+            "hex": "#263D40",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "border": {
+            "hex": "#A6D4D9",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "text": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "text-muted": {
+            "hex": "#BCB6CE",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "accent": {
+            "hex": "#D4A843",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#B8F2D8",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#A6D4D9",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "success": {
+            "hex": "#A6D8DD",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#DDCDA6",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#DDA6B1",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#142B2D",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "merge-b": {
+            "hex": "#2D3326",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "merge-c": {
+            "hex": "#293D3B",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          }
+        }
+      }
+    },
+    "amethyst-night": {
+      "name": "Amethyst Night",
+      "description": "Amethyst Night \u00b7 soft surfaces",
+      "recommended_language": "Other",
+      "background_style": "aurora",
+      "shape": "soft",
+      "fonts": "system-ui, Noto Sans, Noto Sans Arabic, Noto Sans Telugu, Noto Sans Devanagari, Noto Sans KR, sans-serif",
+      "colours": [
+        "Amethyst",
+        "Frost violet",
+        "Orchid glow",
+        "Lavender mist"
+      ],
+      "schemes": {
+        "light": {
+          "bg": {
+            "hex": "#FFF0CC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "bg-alt": {
+            "hex": "#F4E4D2",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "surface": {
+            "hex": "#FBF9F4",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "surface-raised": {
+            "hex": "#F6F2EA",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "border": {
+            "hex": "#472277",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "text": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "text-muted": {
+            "hex": "#604939",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "accent": {
+            "hex": "#7B4FB3",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "highlight": {
+            "hex": "#F0ABFC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#472277",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "success": {
+            "hex": "#29646B",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#6B5729",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#6B2935",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#EDD9C9",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "merge-b": {
+            "hex": "#F3E2D2",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "merge-c": {
+            "hex": "#FDE6D3",
+            "is_derived": true,
+            "adjusted_from": "Orchid glow"
+          }
+        },
+        "dark": {
+          "bg": {
+            "hex": "#191221",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "bg-alt": {
+            "hex": "#2A213B",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "surface": {
+            "hex": "#251D30",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "surface-raised": {
+            "hex": "#312640",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "border": {
+            "hex": "#BCA6D9",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "text": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "text-muted": {
+            "hex": "#BCB6CE",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "accent": {
+            "hex": "#A78BFA",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#F0ABFC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#BCA6D9",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "success": {
+            "hex": "#A6D8DD",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#DDCDA6",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#DDA6B1",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#271B35",
+            "is_derived": true,
+            "adjusted_from": "Amethyst"
+          },
+          "merge-b": {
+            "hex": "#2D233F",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "merge-c": {
+            "hex": "#372740",
+            "is_derived": true,
+            "adjusted_from": "Orchid glow"
+          }
+        }
+      }
+    },
+    "glacier-aurora": {
+      "name": "Glacier Aurora",
+      "description": "Glacier Aurora \u00b7 glass surfaces",
+      "recommended_language": "English",
+      "background_style": "aurora",
+      "shape": "glass",
+      "fonts": "system-ui, Noto Sans, Noto Sans Arabic, Noto Sans Telugu, Noto Sans Devanagari, Noto Sans KR, sans-serif",
+      "colours": [
+        "Glacier blue",
+        "Frost violet",
+        "Mint cream",
+        "Orchid glow"
+      ],
+      "schemes": {
+        "light": {
+          "bg": {
+            "hex": "#FFF0CC",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "bg-alt": {
+            "hex": "#F4E4D2",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "surface": {
+            "hex": "#FBF9F4",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "surface-raised": {
+            "hex": "#F6F2EA",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "border": {
+            "hex": "#224877",
+            "is_derived": true,
+            "adjusted_from": "Glacier blue"
+          },
+          "text": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "text-muted": {
+            "hex": "#604939",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "accent": {
+            "hex": "#60A5FA",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#B8F2D8",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#224877",
+            "is_derived": true,
+            "adjusted_from": "Glacier blue"
+          },
+          "success": {
+            "hex": "#29646B",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#6B5729",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#6B2935",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#E9E5D2",
+            "is_derived": true,
+            "adjusted_from": "Glacier blue"
+          },
+          "merge-b": {
+            "hex": "#F3E2D2",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "merge-c": {
+            "hex": "#F5F0CE",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          }
+        },
+        "dark": {
+          "bg": {
+            "hex": "#122021",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "bg-alt": {
+            "hex": "#242D3B",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "surface": {
+            "hex": "#1D2E30",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "surface-raised": {
+            "hex": "#263D40",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "border": {
+            "hex": "#A6BDD9",
+            "is_derived": true,
+            "adjusted_from": "Glacier blue"
+          },
+          "text": {
+            "hex": "#FCF9F3",
+            "is_derived": true,
+            "adjusted_from": "Cream paper"
+          },
+          "text-muted": {
+            "hex": "#BCB6CE",
+            "is_derived": true,
+            "adjusted_from": "Lavender mist"
+          },
+          "accent": {
+            "hex": "#A78BFA",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "accent-contrast": {
+            "hex": "#291D14",
+            "is_derived": true,
+            "adjusted_from": "Cocoa"
+          },
+          "highlight": {
+            "hex": "#B8F2D8",
+            "is_derived": false,
+            "adjusted_from": null
+          },
+          "focus-ring": {
+            "hex": "#A6BDD9",
+            "is_derived": true,
+            "adjusted_from": "Glacier blue"
+          },
+          "success": {
+            "hex": "#A6D8DD",
+            "is_derived": true,
+            "adjusted_from": "Teal wave"
+          },
+          "warning": {
+            "hex": "#DDCDA6",
+            "is_derived": true,
+            "adjusted_from": "Antique gold"
+          },
+          "danger": {
+            "hex": "#DDA6B1",
+            "is_derived": true,
+            "adjusted_from": "Dusty pink"
+          },
+          "merge-a": {
+            "hex": "#1D333F",
+            "is_derived": true,
+            "adjusted_from": "Glacier blue"
+          },
+          "merge-b": {
+            "hex": "#272F3F",
+            "is_derived": true,
+            "adjusted_from": "Frost violet"
+          },
+          "merge-c": {
+            "hex": "#293D3B",
+            "is_derived": true,
+            "adjusted_from": "Mint cream"
+          }
+        }
+      }
+    }
+  },
+  "language_map": {
+    "K-pop": "candy-bloom",
+    "Hindi": "rose-clay-vintage",
+    "Telugu": "rose-clay-vintage",
+    "Arabic": "teal-oasis",
+    "English": "glacier-aurora"
+  },
+  "mood_colours": {
+    "happy": [
+      "Peach fizz",
+      "Antique gold"
+    ],
+    "sad": [
+      "Glacier blue",
+      "Frost violet"
+    ],
+    "relaxed": [
+      "Sage",
+      "Mint cream"
+    ],
+    "energetic": [
+      "Dusty pink",
+      "Peach fizz",
+      "Antique gold"
+    ],
+    "romantic": [
+      "Bubblegum",
+      "Clay rose",
+      "Dusty pink"
+    ],
+    "focus": [
+      "Teal wave",
+      "Glacier blue"
+    ],
+    "sleep": [
+      "Amethyst",
+      "Frost violet"
+    ],
+    "party": [
+      "Orchid glow",
+      "Bubblegum",
+      "Glacier blue"
+    ],
+    "angry/intense": [
+      "Dusty pink",
+      "Cocoa",
+      "Amethyst"
+    ],
+    "nostalgic": [
+      "Cream paper",
+      "Cocoa",
+      "Antique gold"
+    ],
+    "melancholic-rain": [
+      "Glacier blue",
+      "Sage",
+      "Clay rose"
+    ],
+    "auto": []
+  },
+  "derived_neutrals": {
+    "ink": {
+      "hex": "#291D14",
+      "is_derived": true,
+      "adjusted_from": "Cocoa"
+    },
+    "cream": {
+      "hex": "#FCF9F3",
+      "is_derived": true,
+      "adjusted_from": "Cream paper"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+'use strict';document.getElementById('theme').onclick=()=>document.body.classList.toggle('light');document.addEventListener('visibilitychange',()=>document.querySelectorAll('.merge-aurora').forEach(e=>e.style.animationPlayState=document.hidden?'paused':'running'));

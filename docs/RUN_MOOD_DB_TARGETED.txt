@@ -1,0 +1,4 @@
+.............s                                                           [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_db_transfer_v24.py:28: PostgreSQL application adapter/Alembic migration not implemented; Docker and PostgreSQL driver not available in this environment
+13 passed, 1 skipped in 0.63s

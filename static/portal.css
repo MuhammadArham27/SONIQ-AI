@@ -1,0 +1,32 @@
+:root{color-scheme:dark;--bg:#100f1b;--surface:#201e30;--muted:#c0bfd1;--text:#f7f6ff;--accent:#aa87ff;--merge-a:#55258b;--merge-b:#144d78;--merge-c:#722b65}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;line-height:1.5}body.light{color-scheme:light;--bg:#f5f3fb;--surface:#fff;--text:#21192d;--muted:#51475f;--accent:#6334bc}a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--muted);border-radius:10px;padding:.6rem .8rem;max-width:100%}button{cursor:pointer}button:disabled{opacity:.65}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);color:var(--bg);font-weight:700}label{display:grid;gap:.3rem;margin:.7rem 0}.portal-login{min-height:100dvh;display:grid;place-items:center;padding:1rem}.portal-card{border:1px solid var(--muted);background:var(--surface);padding:2rem;border-radius:1.25rem;width:min(100%,440px);box-shadow:0 24px 64px #0003}.merge-mesh{background:radial-gradient(ellipse at 15% 5%,var(--merge-a),transparent 55%),radial-gradient(ellipse at 85% 20%,var(--merge-b),transparent 60%),radial-gradient(ellipse at 50% 100%,var(--merge-c),transparent 65%),var(--bg)}.merge-aurora{background:linear-gradient(125deg,var(--merge-a),var(--merge-b),var(--merge-c));background-size:200% 200%;animation:aurora 12s ease infinite alternate}.merge-glass{background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(16px);border:1px solid var(--muted)}.merge-spotlight{background:radial-gradient(circle at var(--spot-x,50%) var(--spot-y,50%),var(--merge-a),var(--bg) 70%)}.merge-artwork{background:linear-gradient(120deg,var(--merge-a),var(--merge-b),var(--merge-c))}.merge-language{background:linear-gradient(120deg,var(--merge-a),var(--merge-c))}@keyframes aurora{to{background-position:100% 100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.admin-layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100dvh;padding-bottom:100px}.admin-layout aside{padding:1.2rem;background:var(--surface)}.admin-layout nav{display:grid;gap:.4rem;margin:1.3rem 0}.admin-layout main{padding:1.5rem;min-width:0}.admin-player{position:fixed;bottom:0;inset-inline:0;padding:.7rem 1rem;background:var(--surface);display:flex;gap:1rem;align-items:center;border-top:1px solid var(--muted)}.admin-player audio{width:min(100%,550px)}.admin-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.8rem 0;border-bottom:1px solid var(--muted)}.admin-row strong{flex:1;min-width:160px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}.admin-grid article{background:var(--surface);padding:1rem;border-radius:1rem}.skip{position:absolute;top:-100px}.skip:focus{top:0;z-index:100}@media(max-width:768px){.admin-layout{display:block}.admin-layout nav{display:flex;flex-wrap:wrap}.admin-player{flex-direction:column;gap:.3rem}.admin-layout{padding-bottom:140px}.admin-layout main{padding:1rem}}dialog{color:var(--text);background:var(--surface);max-width:min(90vw,600px);border-radius:1rem;padding:1.5rem;border:1px solid var(--muted)}dialog::backdrop{background:#0009}.eyebrow{font-size:.75rem;letter-spacing:.12em;color:var(--muted)}
+
+/* Glass rendering optimization */
+
+.merge-glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Avoid continuously repainting large gradients.
+   The shared brand-motion layer provides animation. */
+
+html[data-theme-ready=true] .merge-aurora {
+    background-size: 100% 100%;
+    animation: none;
+}
+
+/* Reduce rendering cost on smaller screens */
+
+@media (max-width: 768px) {
+    .merge-glass {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+}
+
+/* High contrast rendering */
+
+html[data-theme-high-contrast=true] .merge-glass {
+    background: var(--surface);
+    backdrop-filter: none;
+}

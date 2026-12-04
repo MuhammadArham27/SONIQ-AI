@@ -1,0 +1,234 @@
+/* Token bridge: precompiled Tailwind remains available; appearance variables are runtime data. */
+@property --brand-merge-a{syntax:'<color>';inherits:true;initial-value:#212B30}
+@property --brand-merge-b{syntax:'<color>';inherits:true;initial-value:#242534}
+@property --brand-merge-c{syntax:'<color>';inherits:true;initial-value:#253130}
+html[data-theme-ready=true]{transition:--brand-merge-a .8s ease,--brand-merge-b .8s ease,--brand-merge-c .8s ease}
+html[data-theme-ready=true] body{--bg:var(--brand-bg);--surface:var(--brand-surface);--panel:var(--brand-surface-raised);--text:var(--brand-text);--muted:var(--brand-text-muted);--accent:var(--brand-focus-ring);--line:var(--brand-border);--merge-a:var(--brand-merge-a);--merge-b:var(--brand-merge-b);--merge-c:var(--brand-merge-c);--success:var(--brand-success);--warning:var(--brand-warning);--danger:var(--brand-danger);color:var(--text);background:radial-gradient(ellipse at 12% 8%,var(--merge-a),transparent 65%),radial-gradient(ellipse at 90% 20%,var(--merge-b),transparent 70%),var(--merge-c);font-family:var(--brand-font);}
+html[data-theme-ready=true] body .hero,html[data-theme-ready=true] body .landing-showcase,html[data-theme-ready=true] body .auth{background:linear-gradient(125deg,var(--merge-a),var(--merge-b),var(--merge-c));color:var(--text)}
+html[data-theme-ready=true] body .hero h2{color:var(--text)}
+html[data-theme-ready=true] body .authcard,html[data-theme-ready=true] body aside,html[data-theme-ready=true] body footer{background:var(--surface);color:var(--text)}
+html[data-theme-ready=true] body .primary{background:var(--brand-accent);color:var(--brand-accent-contrast)}
+html[data-theme-ready=true] body :focus-visible{outline:3px solid var(--brand-focus-ring);outline-offset:3px}
+html[data-theme-ready=true] body .mood-motion{display:none} /* Old independent palette animation would invalidate contrast assumptions. */
+html[data-theme-ready=true][data-theme-calm=true] body{background:var(--brand-bg)}
+html[data-theme-ready=true][data-theme-high-contrast=true] body{--line:var(--brand-text);--muted:var(--brand-text)}
+html[data-theme-ready=true][data-theme-large-text=true] body{font-size:18px}
+html[data-theme-reduce=true],html[data-theme-reduce=true] *,html[data-theme-reduce=true] *::before,html[data-theme-reduce=true] *::after{animation:none!important;transition:none!important}
+html[data-theme-hidden=true] *,html[data-theme-hidden=true] *::before,html[data-theme-hidden=true] *::after{animation-play-state:paused!important}
+.theme-settings form{display:grid;gap:1rem}.theme-settings label{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.theme-swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.6rem}.theme-swatch{padding:.7rem;border:1px solid var(--line);background:var(--surface);text-align:start}.theme-swatch[aria-pressed=true]{outline:3px solid var(--brand-focus-ring);font-weight:bold}.theme-swatch[aria-pressed=true]::after{content:' ✓ Selected';display:block}.theme-swatches{display:flex;gap:3px;margin-block:.6rem}.theme-swatches span{width:24px;height:24px;border-radius:50%;border:1px solid var(--line)}#appearance-quick{max-width:12rem}.theme-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}.theme-demo{padding:1rem;border-radius:1rem;border:1px solid var(--demo-focus);background:linear-gradient(120deg,var(--demo-a),var(--demo-b),var(--demo-c));color:var(--demo-text)}.theme-demo button{background:var(--demo-accent);color:var(--demo-ink);border:0}.theme-demo p{color:var(--demo-muted)}
+html[data-theme-ready=true][data-mood-enabled=true] body{--surface:var(--brand-surface);--panel:var(--brand-surface-raised);--text:var(--brand-text);--muted:var(--brand-text-muted);--accent:var(--brand-focus-ring);--merge-a:var(--brand-merge-a);--merge-b:var(--brand-merge-b);--merge-c:var(--brand-merge-c);background:radial-gradient(ellipse at 12% 8%,var(--merge-a),transparent 65%),radial-gradient(ellipse at 90% 20%,var(--merge-b),transparent 70%),var(--merge-c)}
+html[data-theme-ready=true][data-mood-enabled=true][data-theme-calm=true] body{background:var(--brand-bg)}
+html[data-theme-ready=true][data-mood-enabled=true][data-theme-high-contrast=true] body{--line:var(--brand-text);--muted:var(--brand-text)}
+/* Motion is decorative; the sampled palette is the maximum tint used by the animation. */
+html[data-theme-ready=true] body{isolation:isolate}.brand-motion{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.brand-motion::before{content:'';position:absolute;inset:-15%;background:radial-gradient(ellipse at 20% 30%,var(--brand-merge-a),transparent 55%),radial-gradient(ellipse at 70% 60%,var(--brand-merge-b),transparent 60%);opacity:.55;animation:brand-drift 18s ease-in-out infinite alternate}.brand-motion::after{content:'';position:absolute;inset:-60px;background:radial-gradient(circle,var(--brand-focus-ring) .8px,transparent 1.3px);background-size:56px 72px;opacity:.07;display:none;animation:brand-particles 24s linear infinite}html[data-theme-particles=true] .brand-motion::after{display:block}html[data-theme-calm=true] .brand-motion{display:none}html[data-theme-reduce=true] .brand-motion::after{display:none}@keyframes brand-drift{to{transform:translate(3%,2%) scale(1.05);opacity:.35}}@keyframes brand-particles{to{transform:translateY(72px)}}
+
+/* ==========================================
+   SONIQ AI - Animation Performance Upgrade
+   ========================================== */
+
+.brand-motion {
+    contain: paint;
+}
+
+/* Smaller animated gradient layer */
+.brand-motion::before {
+    inset: auto;
+    inset-inline-start: 5%;
+    inset-block-start: 5%;
+
+    width: 75%;
+    height: 75%;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 30%,
+            var(--brand-merge-a),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 75% 65%,
+            var(--brand-merge-b),
+            transparent 65%
+        );
+
+    opacity: 0.45;
+
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+
+    animation: brand-drift 18s ease-in-out
+        infinite alternate;
+}
+
+/* Lightweight particle layer */
+.brand-motion::after {
+    inset: auto;
+    inset-inline: 0;
+    inset-block: -72px 0;
+
+    background-size: 88px 72px;
+    opacity: 0.05;
+
+    transform: translate3d(0, 0, 0);
+
+    animation: brand-particles 24s linear infinite;
+}
+
+/* Transform-only gradient movement */
+@keyframes brand-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(5%, 3%, 0);
+    }
+}
+
+@keyframes brand-particles {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, 72px, 0);
+    }
+}
+
+/* Preserve accessibility preferences */
+html[data-theme-reduce=true] .brand-motion::before,
+html[data-theme-reduce=true] .brand-motion::after {
+    animation: none !important;
+    will-change: auto;
+}
+
+html[data-theme-reduce=true] .brand-motion::after {
+    display: none;
+}
+
+html[data-theme-hidden=true] .brand-motion::before,
+html[data-theme-hidden=true] .brand-motion::after {
+    animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-motion::before,
+    .brand-motion::after {
+        animation: none !important;
+        will-change: auto;
+    }
+
+    .brand-motion::after {
+        display: none;
+    }
+}
+
+/* ==========================================
+   SONIQ AI - Accessible Theme Surfaces
+   ========================================== */
+
+/* Use the active theme's opaque surface colours */
+
+html[data-theme-ready=true] body .panel,
+html[data-theme-ready=true] body .track,
+html[data-theme-ready=true] body .authcard {
+    background: var(--brand-surface);
+    color: var(--brand-text);
+    border-color: var(--brand-border);
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Theme-aware secondary text */
+
+html[data-theme-ready=true] body .hero p,
+html[data-theme-ready=true] body .hero .eyebrow {
+    color: var(--brand-text-muted);
+}
+
+/* Use the new animation engine exclusively */
+
+html[data-theme-ready=true] body {
+    animation: none;
+}
+
+/* High-contrast mode */
+
+html[data-theme-ready=true][data-theme-high-contrast=true]
+body .panel,
+
+html[data-theme-ready=true][data-theme-high-contrast=true]
+body .track {
+    border-color: var(--brand-text);
+}
+
+html[data-theme-ready=true][data-theme-high-contrast=true]
+body .hero {
+    background: var(--brand-surface);
+    color: var(--brand-text);
+}
+
+html[data-theme-ready=true][data-theme-high-contrast=true]
+body .muted,
+
+html[data-theme-ready=true][data-theme-high-contrast=true]
+body .hero p,
+
+html[data-theme-ready=true][data-theme-high-contrast=true]
+body .hero .eyebrow {
+    color: var(--brand-text);
+}
+
+/* ==========================================
+   SONIQ AI - Automatic Low-Power Mode
+   ========================================== */
+
+html[data-performance-low=true] {
+    transition: none !important;
+}
+
+html[data-performance-low=true] .brand-motion::before {
+    animation: none !important;
+    will-change: auto;
+}
+
+html[data-performance-low=true] .brand-motion::after {
+    display: none !important;
+    animation: none !important;
+    will-change: auto;
+}
+
+html[data-performance-low=true] .orb,
+html[data-performance-low=true] .merge-aurora {
+    animation: none !important;
+    will-change: auto;
+}
+
+html[data-performance-low=true] body aside,
+html[data-performance-low=true] body footer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.performance-settings {
+    margin-block-start: 24px;
+    padding-block-start: 20px;
+    border-block-start: 1px solid var(--line);
+}
+
+.performance-settings label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#performance-mode {
+    max-width: 100%;
+}
+
+#performance-status {
+    margin-block-start: 12px;
+    overflow-wrap: anywhere;
+}

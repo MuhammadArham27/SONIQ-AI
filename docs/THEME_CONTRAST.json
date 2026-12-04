@@ -1,0 +1,1298 @@
+[
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "happy",
+    "text": 13.316788809165297,
+    "muted": 6.79319117826593,
+    "focus": 8.130622415871647,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "sad",
+    "text": 12.9312512848587,
+    "muted": 6.596519882614871,
+    "focus": 7.895230829941452,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "relaxed",
+    "text": 12.918647391027418,
+    "muted": 6.590090355075354,
+    "focus": 7.887535468606192,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "energetic",
+    "text": 13.14231112429913,
+    "muted": 6.704186217188426,
+    "focus": 8.024094318447297,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "romantic",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.841295685826598,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "focus",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 7.335024386810033,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "sleep",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 7.330413513952633,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "party",
+    "text": 12.969832983295994,
+    "muted": 6.616201268061666,
+    "focus": 7.918787051088458,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "angry/intense",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 7.221621356782337,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "nostalgic",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 7.221621356782337,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "melancholic-rain",
+    "text": 12.83697087249542,
+    "muted": 6.548425340099584,
+    "focus": 7.8376675205638255,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "light",
+    "mood": "auto",
+    "text": 13.59114768406534,
+    "muted": 6.933147763547752,
+    "focus": 8.298133401457026,
+    "accent_contrast": 9.858938715412327
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "happy",
+    "text": 12.631463033572677,
+    "muted": 6.776470771123717,
+    "focus": 6.39289518562499,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "sad",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "relaxed",
+    "text": 12.310114421406146,
+    "muted": 6.604075105483094,
+    "focus": 6.230257810194565,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "energetic",
+    "text": 12.631463033572677,
+    "muted": 6.776470771123717,
+    "focus": 6.39289518562499,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "romantic",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "focus",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "sleep",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "party",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "angry/intense",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "nostalgic",
+    "text": 11.949197069505662,
+    "muted": 6.410451779392953,
+    "focus": 6.047594345539629,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "melancholic-rain",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "candy-bloom",
+    "scheme": "dark",
+    "mood": "auto",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.4982607664803185,
+    "accent_contrast": 9.076167938423954
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "happy",
+    "text": 12.918647391027418,
+    "muted": 6.590090355075354,
+    "focus": 4.175096240747864,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "sad",
+    "text": 12.892831982474858,
+    "muted": 6.57692133901933,
+    "focus": 4.166753121538958,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "relaxed",
+    "text": 12.918647391027418,
+    "muted": 6.590090355075354,
+    "focus": 4.175096240747864,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "energetic",
+    "text": 12.918647391027418,
+    "muted": 6.590090355075354,
+    "focus": 4.175096240747864,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "romantic",
+    "text": 12.83697087249542,
+    "muted": 6.548425340099584,
+    "focus": 4.148699721425171,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "focus",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 3.8826364540679688,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "sleep",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 3.880195788284579,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "party",
+    "text": 12.892831982474858,
+    "muted": 6.57692133901933,
+    "focus": 4.166753121538958,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "angry/intense",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 3.822609013780373,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "nostalgic",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 3.822609013780373,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "melancholic-rain",
+    "text": 12.83697087249542,
+    "muted": 6.548425340099584,
+    "focus": 4.148699721425171,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "light",
+    "mood": "auto",
+    "text": 12.918647391027418,
+    "muted": 6.590090355075354,
+    "focus": 4.175096240747864,
+    "accent_contrast": 5.459526503479347
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "happy",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "sad",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "relaxed",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "energetic",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "romantic",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "focus",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "sleep",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "party",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "angry/intense",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "nostalgic",
+    "text": 11.213911798191148,
+    "muted": 6.015989226935062,
+    "focus": 7.668318532060795,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "melancholic-rain",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "sage-cottage",
+    "scheme": "dark",
+    "mood": "auto",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 7.841036340672342,
+    "accent_contrast": 13.069365348277342
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "happy",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.976997372282796,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "sad",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.976997372282796,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "relaxed",
+    "text": 12.83697087249542,
+    "muted": 6.548425340099584,
+    "focus": 7.973306417888657,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "energetic",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.976997372282796,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "romantic",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.976997372282796,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "focus",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 7.461964527747025,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "sleep",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 7.457273858992639,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "party",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.976997372282796,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "angry/intense",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 7.346598941651992,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "nostalgic",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 7.346598941651992,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "melancholic-rain",
+    "text": 12.83697087249542,
+    "muted": 6.548425340099584,
+    "focus": 7.973306417888657,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "light",
+    "mood": "auto",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.976997372282796,
+    "accent_contrast": 5.1525121279589285
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "happy",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "sad",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "relaxed",
+    "text": 11.466488978396812,
+    "muted": 6.151490702462275,
+    "focus": 5.756173557252201,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "energetic",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "romantic",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "focus",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "sleep",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "party",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "angry/intense",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "nostalgic",
+    "text": 11.213911798191148,
+    "muted": 6.015989226935062,
+    "focus": 5.629379898914038,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "melancholic-rain",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "rose-clay-vintage",
+    "scheme": "dark",
+    "mood": "auto",
+    "text": 11.857500148593163,
+    "muted": 6.3612586255426,
+    "focus": 5.952461031361749,
+    "accent_contrast": 6.626461613365401
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "happy",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "sad",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "relaxed",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "energetic",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "romantic",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "focus",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "sleep",
+    "text": 11.992331114652153,
+    "muted": 6.117555748787562,
+    "focus": 4.306518958614572,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "party",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "angry/intense",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 4.247498023797315,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "nostalgic",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 4.247498023797315,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "melancholic-rain",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "light",
+    "mood": "auto",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 4.3141976085772455,
+    "accent_contrast": 5.545985903812573
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "happy",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "sad",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "relaxed",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "energetic",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "romantic",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "focus",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "sleep",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "party",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "angry/intense",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "nostalgic",
+    "text": 10.70162405857119,
+    "muted": 5.7411593925197675,
+    "focus": 6.9835914025656,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "melancholic-rain",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "teal-oasis",
+    "scheme": "dark",
+    "mood": "auto",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 7.136693402270058,
+    "accent_contrast": 7.406675178851089
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "happy",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "sad",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "relaxed",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "energetic",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "romantic",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "focus",
+    "text": 11.992331114652153,
+    "muted": 6.117555748787562,
+    "focus": 8.707192385353107,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "sleep",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "party",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "angry/intense",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 8.587860126710833,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "nostalgic",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 8.587860126710833,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "melancholic-rain",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "light",
+    "mood": "auto",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 8.717234374196709,
+    "accent_contrast": 5.533289151472411
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "happy",
+    "text": 12.631463033572677,
+    "muted": 6.776470771123717,
+    "focus": 6.064742724896898,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "sad",
+    "text": 13.089514841720659,
+    "muted": 7.022204355691492,
+    "focus": 6.284667080746089,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "relaxed",
+    "text": 12.310114421406146,
+    "muted": 6.604075105483094,
+    "focus": 5.9104536569866495,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "energetic",
+    "text": 12.631463033572677,
+    "muted": 6.776470771123717,
+    "focus": 6.064742724896898,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "romantic",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.164699805592321,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "focus",
+    "text": 13.089514841720659,
+    "muted": 7.022204355691492,
+    "focus": 6.284667080746089,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "sleep",
+    "text": 13.089514841720659,
+    "muted": 7.022204355691492,
+    "focus": 6.284667080746089,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "party",
+    "text": 12.839650623223404,
+    "muted": 6.888158317722966,
+    "focus": 6.164699805592321,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "angry/intense",
+    "text": 13.089514841720659,
+    "muted": 7.022204355691492,
+    "focus": 6.284667080746089,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "nostalgic",
+    "text": 11.949197069505662,
+    "muted": 6.410451779392953,
+    "focus": 5.7371664551471,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "melancholic-rain",
+    "text": 13.089514841720659,
+    "muted": 7.022204355691492,
+    "focus": 6.284667080746089,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "amethyst-night",
+    "scheme": "dark",
+    "mood": "auto",
+    "text": 13.089514841720659,
+    "muted": 7.022204355691492,
+    "focus": 6.284667080746089,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "happy",
+    "text": 12.9312512848587,
+    "muted": 6.596519882614871,
+    "focus": 7.32028864892773,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "sad",
+    "text": 12.9312512848587,
+    "muted": 6.596519882614871,
+    "focus": 7.32028864892773,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "relaxed",
+    "text": 12.892831982474858,
+    "muted": 6.57692133901933,
+    "focus": 7.298539757274107,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "energetic",
+    "text": 12.9312512848587,
+    "muted": 6.596519882614871,
+    "focus": 7.32028864892773,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "romantic",
+    "text": 12.84291328478538,
+    "muted": 6.551456697232618,
+    "focus": 7.270281140376498,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "focus",
+    "text": 12.013713793737239,
+    "muted": 6.1284635306117,
+    "focus": 6.800877252979789,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "sleep",
+    "text": 12.006161847904893,
+    "muted": 6.124611114496809,
+    "focus": 6.796602150583584,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "party",
+    "text": 12.9312512848587,
+    "muted": 6.596519882614871,
+    "focus": 7.32028864892773,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "angry/intense",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 6.695732396376286,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "nostalgic",
+    "text": 11.82797595917118,
+    "muted": 6.033714515866046,
+    "focus": 6.695732396376286,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "melancholic-rain",
+    "text": 12.83697087249542,
+    "muted": 6.548425340099584,
+    "focus": 7.26691718337998,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "light",
+    "mood": "auto",
+    "text": 12.9312512848587,
+    "muted": 6.596519882614871,
+    "focus": 7.32028864892773,
+    "accent_contrast": 6.452339958210854
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "happy",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "sad",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "relaxed",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "energetic",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "romantic",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "focus",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "sleep",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "party",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "angry/intense",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "nostalgic",
+    "text": 10.70162405857119,
+    "muted": 5.7411593925197675,
+    "focus": 5.838457411398187,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "melancholic-rain",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  },
+  {
+    "theme": "glacier-aurora",
+    "scheme": "dark",
+    "mood": "auto",
+    "text": 10.936236874385509,
+    "muted": 5.867023426216512,
+    "focus": 5.966454519669154,
+    "accent_contrast": 6.027955773899072
+  }
+]

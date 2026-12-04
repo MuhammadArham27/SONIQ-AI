@@ -1,0 +1,4 @@
+18206e5 Add theme regression tests and validation documentation
+24dd768 Scoped Alembic revision and shared appearance UI
+41404ff Add palette catalogue and SQLAlchemy theme repository
+79c6890 baseline

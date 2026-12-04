@@ -1,0 +1,6 @@
+{
+  "rendered": 0,
+  "issues": [
+    "Runner stopped: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:40013/\nCall log:\n  - navigating to \"http://127.0.0.1:40013/\", waiting until \"networkidle\"\n"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "screenshots": [
+    "390x844-dark-guide.png"
+  ],
+  "issues": [
+    "390x844-dark: ",
+    ""
+  ],
+  "fps_samples": {},
+  "axe": "Not implemented",
+  "rtl": "Not implemented"
+}

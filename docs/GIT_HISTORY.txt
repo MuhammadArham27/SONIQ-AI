@@ -1,0 +1,7 @@
+9e77cff Finalize evidence-scoped validation docs and UI enhancements
+c8d29a9 Add focused search, queue, feedback, recovery, report and upload workflows
+99ef881 Fix confirmed backend defects; strengthen privacy and migration coverage
+8e98e8d Add isolated backend tests and record original failures
+b8674c3 Add UI guide and browser screenshot runner; record environment block
+2ed610e Shared Tailwind UI foundation across dynamic views
+077839e Original v2.0 and pre-edit source audit

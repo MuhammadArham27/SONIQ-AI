@@ -1,0 +1,6 @@
+Clean top1 16/16
+20 dB SNR top1 10/16
+Transposed note sequence top1 16/16 (not recorded humming or tempo-shifted audio)
+Minimum clean margin 0.0527
+Expected/measured BPM [(132, 129.2), (90, 92.3), (60, 58.7)]
+Tolerance: 15 BPM, coarse onset window and synthetic tempo.

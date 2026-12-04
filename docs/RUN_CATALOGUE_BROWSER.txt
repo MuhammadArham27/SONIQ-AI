@@ -1,0 +1,14 @@
+{
+  "screenshots": [
+    "390x844-dark-landing.png",
+    "390x844-dark-upload-modal.png",
+    "390x844-dark-my-uploads.png",
+    "390x844-dark-delete-modal.png",
+    "390x844-dark-after-delete.png"
+  ],
+  "issues": [
+    "390x844-dark: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#nav [data-page=\\\"Moderation\\\"]\")\n",
+    "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#nav [data-page=\\\"Moderation\\\"]\")\n"
+  ],
+  "axe": "Not implemented in this runner"
+}

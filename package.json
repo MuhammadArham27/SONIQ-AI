@@ -1,0 +1,20 @@
+{
+  "name": "soniq_ai_v2.5",
+  "version": "1.0.0",
+  "description": "Read `docs/TEST_REPORT.md` and `docs/CATALOGUE_AUDIT.md` first. This version extends v2.1, but the combined Spotify-style specification and catalogue addendum are not complete. All 64 offline passing tests were run by the bot; live provider and browser checks were blocked. No human test is required for this report. Back up existing data before migration. Use `START_WINDOWS.bat` for the existing local app; `python -m tests.run_all` runs the automated QA layers and writes a report. `RUN_TESTS_WINDOWS.bat` installs development requirements and Chromium before running. No Node/npm is needed.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

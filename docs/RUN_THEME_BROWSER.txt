@@ -1,0 +1,11 @@
+{
+  "screenshots": [
+    "390x844-light-guide.png",
+    "390x844-dark-guide.png",
+    "1440x900-light-guide.png",
+    "1440x900-dark-guide.png"
+  ],
+  "errors": [],
+  "fps": {},
+  "axe": "not implemented"
+}

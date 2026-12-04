@@ -1,0 +1,92 @@
+Running offline
+.......s..........s..................................................... [ 78%]
+....................                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_managed_catalogue.py::test_formats[FLAC-flac]
+  /opt/pyvenv/lib/python3.13/site-packages/ddtrace/internal/module.py:313: DeprecationWarning: aifc was removed in Python 3.13. Please be aware that you are currently NOT using standard 'aifc', but instead a separately installed 'standard-aifc'.
+    self.loader.exec_module(module)
+
+tests/test_managed_catalogue.py::test_formats[FLAC-flac]
+  /opt/pyvenv/lib/python3.13/site-packages/ddtrace/internal/module.py:313: DeprecationWarning: sunau was removed in Python 3.13. Please be aware that you are currently NOT using standard 'sunau', but instead a separately installed 'standard-sunau'.
+    self.loader.exec_module(module)
+
+tests/test_security.py::test_header_and_unauthenticated
+  /opt/pyvenv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f346302d030>
+    await app(scope, receive, sender)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_header_and_unauthenticated
+  /opt/pyvenv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f33e82bba60>
+    await app(scope, receive, sender)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+advanced.py                       228     24    89%   29, 61-66, 92, 101, 106, 122, 130-141, 165
+app.py                            336     14    96%   121-130, 186-187, 226, 312
+backend/__init__.py                 0      0   100%
+backend/providers/__init__.py      30     14    53%   8-9, 14-19, 27-32
+catalogue.py                      363     17    95%   81, 128, 190, 244-247, 275-280, 337, 377-379
+expansion.py                       99      5    95%   64, 75-78
+intelligence.py                    39      0   100%
+mood.py                           111      1    99%   113
+portals.py                         47      2    96%   23, 45
+seed.py                            16      0   100%
+social.py                         275     40    85%   71-72, 83-84, 87-93, 107, 115, 132, 136-138, 192-195, 197-199, 202-203, 206-209, 212-213, 225-226, 293-298
+soniq/__init__.py                   0      0   100%
+soniq/db/__init__.py                0      0   100%
+soniq/db/export.py                  6      6     0%   1-6
+soniq/db/import.py                  6      6     0%   1-6
+soniq/db/neutral.py                64      1    98%   19
+soniq/db/tools.py                  46      0   100%
+soniq/db/transfer.py                6      6     0%   1-6
+-------------------------------------------------------------
+TOTAL                            1672    136    92%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_ai_studio.py:23: DeepFace not installed
+SKIPPED [1] tests/test_db_transfer_v24.py:28: PostgreSQL application adapter/Alembic migration not implemented; Docker and PostgreSQL driver not available in this environment
+90 passed, 2 skipped, 15 deselected, 4 warnings in 20.19s
+
+Running live
+sssssssssssssss
+=========================== short test summary info ============================
+SKIPPED [10] tests/test_live_providers.py:9: Network unavailable: ConnectError
+SKIPPED [5] tests/test_live_providers.py:7: Jamendo client ID absent
+15 skipped, 92 deselected in 25.32s
+
+Running screenshots
+{
+  "rendered": 0,
+  "issues": [
+    "Runner stopped: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34421/\nCall log:\n  - navigating to \"http://127.0.0.1:34421/\", waiting until \"networkidle\"\n"
+  ]
+}
+
+Running catalogue_browser
+{
+  "screenshots": [],
+  "issues": [
+    "390x844-dark: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:47133/\nCall log:\n  - navigating to \"http://127.0.0.1:47133/\", waiting until \"networkidle\"\n",
+    "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:47133/\nCall log:\n  - navigating to \"http://127.0.0.1:47133/\", waiting until \"networkidle\"\n"
+  ],
+  "axe": "Not implemented in this runner"
+}
+
+Running mood_browser
+{
+  "screenshots": [],
+  "issues": [
+    "390x844-dark: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:51401/dev/moods\nCall log:\n  - navigating to \"http://127.0.0.1:51401/dev/moods\", waiting until \"networkidle\"\n",
+    "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:51401/dev/moods\nCall log:\n  - navigating to \"http://127.0.0.1:51401/dev/moods\", waiting until \"networkidle\"\n"
+  ],
+  "fps_samples": {},
+  "axe": "Not implemented",
+  "rtl": "Not implemented"
+}
+

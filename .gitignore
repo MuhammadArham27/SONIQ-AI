@@ -1,0 +1,65 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+.coverage
+# SONIQ AI release exclusions
+venv/
+node_modules/
+*.pyc
+htmlcov/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+.performance-backup/
+backups/
+*.log
+dist/
+build/
+release/
+*.zip
+*.pem
+*.key
+
+# Private files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies
+.venv/
+venv/
+node_modules/
+
+# Databases and user data
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Backups and generated files
+*backup*/
+*backups*/
+dist/
+build/
+*.zip
+*.log
+docs/test-artifacts/
+

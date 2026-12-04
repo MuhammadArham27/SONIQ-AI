@@ -1,0 +1,7 @@
+f92dfa7 Document database and mood implementation, constraints and verification matrix
+ea18917 Include private theme history and confirmed camera suggestions in recap
+9f8d1dc Add verified neutral export/import and automated mood and transfer tests
+3cc9ea7 Connect shared mood tokens to listener and portal interfaces
+14c91be Add mood catalogue, consent and dwell-aware API
+fb63dd0 Add SQLite URL selection and verified online snapshot transfer; document portability blockers
+a3b520d Imported v2.3 baseline

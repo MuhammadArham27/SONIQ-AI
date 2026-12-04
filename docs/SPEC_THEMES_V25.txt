@@ -1,0 +1,82 @@
+ADDENDUM: AESTHETIC COLOUR THEMES (TAILWIND) + MOOD LAYER + PORTABLE RELATIONAL DB + BOT-ONLY TESTING
+Keep all earlier rules: legal audio only, no human testing (the bot runs everything unattended), real results only, don't break existing routes unless documented and tests updated. Stack: FastAPI + vanilla JS + Tailwind CSS (CDN or standalone CLI, no Node requirement for the user) + SQLAlchemy 2.0/Alembic. Work one part at a time and commit after each.
+
+STEP 0: INSPECT FIRST (no edits)
+Read the whole project. Report the current theme/accent/mood/merge CSS, config/moods.json, how the DB is accessed, tables, SQLite-specific SQL, and every page that must theme. List conflicts, then proceed.
+
+PART A: THE PALETTE (single source of truth: config/themes.json)
+Base colours chosen by the owner (use these exact hex values, do not substitute):
+Bubblegum #FFB3D1 | Lavender mist #C9B6FF | Mint cream #B8F2D8 | Peach fizz #FFCBA4 | Sage #8A9A7B | Clay rose #B5838D | Cocoa #6F4E37 | Amethyst #7B4FB3 | Antique gold #D4A843 | Dusty pink #E8899B | Teal wave #1F6F78 | Cream paper #FFF0CC | Glacier blue #60A5FA | Frost violet #A78BFA | Orchid glow #F0ABFC
+
+Rules for using them:
+1. These 15 are brand/accent/surface colours. There is no true near-black or near-white among them, so derive neutrals mathematically (OKLCH or HSL) FROM the palette and mark each as "derived" in themes.json:
+   - Light text/ink: a deep Cocoa derivative (e.g. L about 15-20%), never pure black.
+   - Dark backgrounds: very dark derivatives of Amethyst, Teal wave or Cocoa (L about 8-14%).
+   - Light backgrounds: Cream paper and tints of Mint cream / Lavender mist.
+2. Contrast realities to design around (the bot must verify, don't trust these estimates): pastels (Bubblegum, Lavender mist, Mint cream, Peach fizz, Orchid glow) cannot carry white text and are poor text colours on light backgrounds; Sage and Antique gold are below 3:1 on Cream paper, so use them only for decoration, icons with labels, or as fills with dark text; Cocoa, Teal wave and Amethyst work as text on Cream paper; Amethyst, Teal wave and Cocoa work as fills with Cream/white text. If a role fails, adjust lightness of a derived token, never silently change the owner's base hex; record the adjustment in themes.json ("adjusted_from").
+3. Each theme defines roles: bg, bg-alt, surface, surface-raised, border, text, text-muted, accent, accent-contrast (text on accent), highlight, success/warning/danger (derived, harmonised with the palette), focus-ring, and three merge colours --merge-a/b/c for the animated backgrounds. Every role exists for light AND dark.
+
+PART B: SIX THEMES BUILT FROM THE PALETTE
+Define in themes.json (name, description, light and dark role maps, merge colours, background style, shape language, fonts with fallbacks, recommended language):
+1. Candy Bloom (K-pop): Bubblegum, Lavender mist, Orchid glow, Peach fizz on Cream paper; text deep Cocoa derivative; soft blobs, rounded-3xl, glossy glass. Default for K-pop.
+2. Sage Cottage (lo-fi/cosy): Sage, Mint cream, Cream paper, Cocoa, Antique gold; paper-grain feel (CSS only, subtle), warm and calm.
+3. Rose Clay Vintage (Hindi and Telugu): Clay rose, Dusty pink, Antique gold, Cocoa, Teal wave on Cream paper; retro poster feel, ornamental borders via CSS.
+4. Teal Oasis (Arabic): Teal wave, Antique gold, Mint cream, Cream paper, Peach fizz; geometric pattern accents via CSS/SVG, full RTL polish.
+5. Amethyst Night (dark-first): dark Amethyst derivatives with Frost violet, Orchid glow, Lavender mist, Glacier blue accents; aurora background.
+6. Glacier Aurora (English/default): Glacier blue, Frost violet, Mint cream, Orchid glow with Teal/Amethyst derived darks; frosted glass.
+Each theme ships in light and dark. Language auto-mapping is a user option: K-pop -> Candy Bloom, Hindi/Telugu -> Rose Clay Vintage, Arabic -> Teal Oasis, English -> Glacier Aurora (cross-fade when the playing track's language changes, with a dwell time of 20 s to prevent flicker).
+
+PART C: TAILWIND IMPLEMENTATION
+1. <html data-theme="candy-bloom" data-scheme="light|dark" data-mood="happy">. All colours are CSS variables mapped in tailwind.config (bg-bg, text-text, bg-accent, from-merge-a, etc.). Register colour variables with @property so gradients animate smoothly. Switch themes with the View Transitions API (600-1000 ms cross-fade) with a CSS-transition fallback.
+2. Merge types, each a parameter set over the theme tokens, not separate stylesheets: merge-mesh (3-4 radial gradients, screen/overlay blend), merge-aurora (blurred drifting blobs), merge-artwork (track artwork fades into the gradient via mask-image; colours sampled from the artwork and blended with the theme at a configurable strength), merge-glass, merge-spotlight (pointer-following highlight), merge-language.
+3. Mood layer on top of the theme: the 12 moods (happy, sad, relaxed, energetic, romantic, focus, sleep, party, intense, nostalgic, melancholic rain, auto) shift the theme using ONLY palette colours:
+   happy -> Peach fizz/Antique gold; sad -> Glacier blue/Frost violet; relaxed -> Sage/Mint cream; energetic -> Dusty pink/Peach fizz/Antique gold; romantic -> Bubblegum/Clay rose/Dusty pink; focus -> Teal wave/Glacier blue; sleep -> dark Amethyst/Frost violet; party -> Orchid glow/Bubblegum/Glacier blue; intense -> Dusty pink/Cocoa/Amethyst; nostalgic -> Cream paper/Cocoa/Antique gold; melancholic rain -> Glacier blue/Sage/Clay rose; auto -> follows the playing track.
+   Mood only changes the merge colours, accent emphasis, motion profile and optional particles (petals, stars, rain, fireflies), never the text/surface roles that guarantee contrast. Mood source priority: manual > playing track > opted-in context (time/weather) > AI/camera suggestion (consent, manual confirmation). Lock control and dwell time included.
+4. User controls (Settings > Appearance): theme picker with live previews (swatch cards with the actual palette), light/dark/system, intensity (subtle/normal/vivid), follow-language on/off, follow-mood on/off, particles on/off, reduce motion, high-contrast mode, large-text mode, custom accent chosen only from the 15 palette colours (the app picks a readable accent-contrast automatically).
+5. Quality rules: WCAG AA computed against the actual merged background (sample gradient regions), not only flat colours; do not rely on colour alone to convey state; prefers-reduced-motion = static gradients and no particles; pause animation when the tab is hidden; transform/opacity-only animation; automatic low-power degradation (lower blur and layers when the frame-rate sampler drops); no layout shift; RTL-safe logical properties (ms-/me-/ps-/pe-); responsive at 360/768/1024/1440; Noto font fallbacks for Hindi, Telugu, Arabic, Korean.
+6. Applies to: landing, login, signup, onboarding, home, search, library, player, lyrics, friends, settings, artist portal, admin (admin uses a calm tint-only version), embed player. Provide a cn() class-merge helper if absent.
+7. Deliverables: config/themes.json, docs/THEMES.md (how to add a theme or colour in 5 minutes, role table, contrast decisions), and a /dev/themes page rendering every theme x scheme x mood x state (loading, empty, error) plus all components so the bot can screenshot and scan it.
+
+PART D: RELATIONAL DATABASE (PORTABLE: SQLite default, PostgreSQL optional)
+1. SQLAlchemy 2.0 + Alembic; DATABASE_URL selects the engine. No raw sqlite3 in business logic. Banned: INSERT OR REPLACE, rowid tricks, datetime('now'), typeless columns, string-built SQL, dialect-specific SQL in shared code. Use dialect-correct upsert helpers.
+2. Third normal form, PKs everywhere, explicit FKs with documented ON DELETE rules, CHECK/UNIQUE constraints, indexes on every FK and hot query, UTC timestamps, generic JSON type for flexible blobs, audio stays on disk (DB stores path + hash), soft-delete columns, append-only audit tables. FK enforcement ON for SQLite.
+3. New tables (with migrations, upgrade AND downgrade):
+   - theme_catalog (id, slug UNIQUE, name, description, is_active, created_at)
+   - theme_palettes (id, theme_id FK, scheme CHECK in ('light','dark'), role, hex, is_derived, adjusted_from NULL, UNIQUE(theme_id, scheme, role))
+   - palette_colours (id, name UNIQUE, hex CHECK format) for the 15 base colours
+   - mood_catalog (id, slug UNIQUE, name) and mood_theme_tints (mood_id FK, theme_id FK, palette_colour_id FK, position, UNIQUE per tuple)
+   - language_theme_map (language CHECK, theme_id FK)
+   - user_theme_settings (user_id PK/FK ON DELETE CASCADE, theme_id FK, scheme, intensity CHECK, follow_language, follow_mood, particles, reduce_motion, high_contrast, large_text, accent_colour_id FK NULL, updated_at)
+   - theme_events (id, user_id FK ON DELETE CASCADE, theme_id, mood_id NULL, source CHECK, created_at) for appearance history
+   Seed catalog tables from themes.json/moods.json through a migration or idempotent seeder; themes.json stays the design source and a test asserts DB and JSON agree.
+4. Migrations: baseline reproducing the current schema, data migration from the existing v1/v2 SQLite file preserving ids with dry-run and row-count report, never edit applied migrations.
+5. Transfer tooling: python -m soniq.db.transfer --from <url> --to <url> [--dry-run] (dependency order, batches, ids preserved, sequences reset on PostgreSQL, verification of per-table counts, checksums, FK integrity), plus python -m soniq.db.export / import (CSV per table + schema.sql + manifest.json with hashes). Lossless for Hindi, Telugu, Arabic, Korean text, emoji, big ints, timezone timestamps, JSON, NULL vs empty string.
+6. Docs: docs/DATABASE.md with Mermaid ER diagram, data dictionary, cascade table, index list, SQLite -> PostgreSQL guide; optional docker-compose.postgres.yml. Admin route GET /api/admin/db/health; backups using the dialect-appropriate method with restore and integrity checks.
+
+PART E: BACKEND API
+Routes (pydantic, error format {error:{code,message}}): GET /api/themes (catalog with palettes), GET /api/themes/{slug}, GET/PUT /api/me/theme-settings, POST /api/me/theme (set or preview), GET /api/me/theme/suggest (returns suggestion plus reason), GET /api/palette (the 15 colours), GET /api/moods, POST /api/me/mood. Server validates every colour/theme/mood against the catalog, checks that a chosen custom accent keeps AA contrast with its accent-contrast, ETag/caching on catalog routes, IDOR-safe per-user settings, rate limits, size limits. Settings persist across logout/login and across devices.
+
+PART F: BOT-ONLY TESTING (NO HUMAN STEPS)
+One command: python -m tests.run_all (also RUN_TESTS_WINDOWS.bat, which installs requirements-dev.txt and Playwright browsers). Network mocked with fixtures; a `-m live` marker for optional real calls, skipped with a stated reason if unavailable; never fake a pass.
+1. Theme data tests: themes.json schema (all roles present for every theme x scheme), the 15 base hex values exactly match the owner's list and are never altered (adjusted values are stored in separate derived fields), every derived colour is flagged, JSON and DB seeds agree, language map complete.
+2. Contrast tests (the key quality gate): for every theme x scheme x mood, compute WCAG contrast of text, text-muted, accent-contrast on accent, focus ring, and UI components against sampled merged-gradient regions; fail below 4.5:1 body, 3:1 large text/UI. Test custom-accent validation for all 15 colours. Report the minimum ratio per theme/scheme/mood and list every role that needed adjustment. Also run a colour-blindness simulation (protan/deutan/tritan) and assert state indicators differ by more than colour.
+3. API tests: every route happy/validation/401/403/IDOR (3 users), invalid theme/mood/colour rejected, settings persistence, caching headers, rate limits, injection strings.
+4. Database tests, matrix on SQLite always and PostgreSQL when available (testcontainers/docker-compose; if unavailable mark skipped with the reason, never silently pass): alembic upgrade head from empty, downgrade to base and up again, upgrade from a v1-style fixture, `alembic check` shows no drift; every table has a PK, every FK has an index, FK enforcement ON, CHECK/UNIQUE reject bad rows, cascades behave exactly as documented (delete user removes settings and theme_events; deleting a theme in use is RESTRICTed or reassigns to default as documented); portability lint scans for banned SQL patterns; full API suite on both dialects; transfer round trips SQLite -> PostgreSQL -> SQLite and via export/import with identical counts and checksums, correct sequences, interrupted-transfer rollback test; concurrency (threads changing themes, moods, likes, friend requests: no 5xx, duplicates, deadlocks or "database is locked"); generic orphan-detection SQL built from FK metadata after every module; EXPLAIN checks for hot queries; backup/restore round trip.
+5. Playwright E2E (headless Chromium, desktop 1440x900 and mobile 390x844, light and dark, plus an Arabic RTL run):
+   - /dev/themes: for each theme x scheme, assert computed CSS variables equal themes.json, background/animation properties exist, screenshot saved.
+   - Switch themes in Settings: data-theme changes, variables update within the transition window, choice persists after reload and after logout/login; mood switching, lock, dwell time (test clock hook), language-follow (play a K-pop track then an Arabic track and assert Candy Bloom -> Teal Oasis, dir="rtl" for Arabic).
+   - Reduced-motion emulation: animations none/paused, no particles; hidden-tab pause via the visibility API; low-power degradation under CPU throttling (CDP); FPS sampling per theme with a stated minimum (report average and worst frame).
+   - Pages covered per theme: landing, login, signup, onboarding, home, player, lyrics, library, friends, settings, artist portal, admin. Fail on any console error, uncaught exception or failed network request (explicit allow-list only). Save screenshots, traces and video on failure to docs/test-artifacts/.
+   - axe-core scans for every theme x scheme on key pages (fail on serious/critical); keyboard-only walkthrough of the theme picker.
+   - Full-stack flow (also on PostgreSQL when available): signup -> choose theme and custom accent -> play tracks in 3 languages -> friend share -> admin deletes a track -> orphan check.
+6. Self-healing loop: read failures, decide app bug vs test bug, fix real app bugs, re-run until green or a documented blocker. Never delete, skip or weaken a test; never hard-code expected values to match current output; never alter the owner's base hex values to make a test pass (adjust derived tokens only).
+7. Reporting: auto-generate docs/TEST_REPORT.md with the command, environment, dialects actually tested, passed/failed/skipped with reasons, coverage per module, minimum contrast table per theme x scheme x mood, list of adjusted roles, FPS numbers, transfer verification (row counts and checksums per table), query timings per dialect, bugs found/fixed, open issues, screenshot index. Update FEATURE_STATUS_V2.md with Verified/Unverified from tests that ran. Do not write "fully tested", "bug-free", "complete" or "production ready".
+
+CONSTRAINTS
+- SQLite is the zero-setup default; PostgreSQL optional; no paid services; no Docker requirement for the user.
+- Original design and code; no copied brand assets or logos.
+- Windows-friendly via START_WINDOWS.bat; README documents DATABASE_URL and the theme settings.
+- Order: Step 0, Part D (database first), Parts A-C and E (themes, UI, API), Part F (tests), then a full clean re-run from a fresh checkout.
+
+FINAL OUTPUT
+1. Changes by file. 2. Real test output and TEST_REPORT.md. 3. The ER diagram and data dictionary. 4. Theme screenshot index (every theme, scheme and mood). 5. The contrast table and list of adjusted roles. 6. Transfer verification results. 7. Known gaps and what the bot could not verify (real devices, GPU performance on low-end phones, MySQL if untested, production PostgreSQL tuning).

@@ -1,0 +1,1 @@
+node --check succeeded for static/app.js, static/studio.js, static/redesign.js

@@ -1,0 +1,37 @@
+.......s..................................                               [100%]
+=============================== warnings summary ===============================
+tests/test_recognition.py::test_recognition
+  /opt/pyvenv/lib/python3.13/site-packages/ddtrace/internal/module.py:313: DeprecationWarning: aifc was removed in Python 3.13. Please be aware that you are currently NOT using standard 'aifc', but instead a separately installed 'standard-aifc'.
+    self.loader.exec_module(module)
+
+tests/test_recognition.py::test_recognition
+  /opt/pyvenv/lib/python3.13/site-packages/ddtrace/internal/module.py:313: DeprecationWarning: sunau was removed in Python 3.13. Please be aware that you are currently NOT using standard 'sunau', but instead a separately installed 'standard-sunau'.
+    self.loader.exec_module(module)
+
+tests/test_security.py::test_header_and_unauthenticated
+  /usr/lib/python3.13/contextlib.py:713: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd22ff15b70>
+    async def __aenter__(self):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_header_and_unauthenticated
+  /usr/lib/python3.13/contextlib.py:713: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd22ff175b0>
+    async def __aenter__(self):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+advanced.py         240     27    89%   28, 60-65, 91, 100, 105, 121, 129-140, 164, 237, 243-244
+app.py              277      8    97%   101-105, 168-169, 207
+intelligence.py      39      0   100%
+seed.py              16      0   100%
+-----------------------------------------------
+TOTAL               572     35    94%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_ai_studio.py:23: DeepFace not installed
+41 passed, 1 skipped, 4 warnings in 10.12s

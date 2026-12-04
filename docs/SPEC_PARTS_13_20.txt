@@ -1,0 +1,117 @@
+ADDENDUM: FEATURE EXPANSION PACK (BACKEND + TAILWIND UI + BOT-ONLY TESTING)
+Keep all earlier rules: legal audio sources only, no human testing (the bot runs everything unattended), real results only, don't break existing routes unless documented and tests updated. Stack stays FastAPI + SQLite + NumPy + vanilla JS + Tailwind CSS (CDN or standalone CLI, no Node requirement for the user). Work one part at a time, commit after each part.
+
+STEP 0: INSPECT FIRST (no edits)
+Read the whole project (app.py, advanced.py, intelligence.py, providers, static/*, tests/*, docs). Output a table of existing pages, routes, tables and design tokens. List conflicts with the parts below. Then proceed.
+
+PART 13: TAILWIND "MERGING" DESIGN SYSTEM (CSS)
+Build one reusable system, defined once in tailwind.config plus a small CSS layer, and used by every page in both portals.
+1. Background merge types (utility classes or components, each with dark and light variants):
+   - merge-mesh: 3-4 layered radial gradients with mix-blend-mode screen/overlay, drifting via @keyframes and blur.
+   - merge-aurora: slow-moving blurred colour blobs that blend into each other.
+   - merge-artwork: album artwork fades into the gradient using mask-image and blend modes; colours are extracted from the current track (canvas palette sampling) and transitioned smoothly via CSS variables.
+   - merge-glass: layered translucent surfaces (bg-white/5, backdrop-blur, border-white/10) that pick up the background colour.
+   - merge-spotlight: a radial highlight that follows pointer or the active element.
+   - merge-language: preset palettes per language (K-pop pink/violet, Hindi saffron/magenta, Telugu gold/teal, English blue/indigo, Arabic emerald/gold) that cross-fade when the language changes.
+2. Class merging helper: a small cn() function (clsx plus tailwind-merge behaviour, vanilla JS, no build step) so component variants can be combined without conflicting Tailwind classes. Document it in docs/UI_GUIDE.md.
+3. Tokens via CSS variables (--accent, --bg, --surface, --muted, --merge-a/b/c) mapped in tailwind.config; user accent picker and artwork palette drive them live.
+4. Rules: prefers-reduced-motion gives static gradients; pause animation when the tab is hidden; GPU-friendly (transform/opacity only, will-change used sparingly); no layout shift; RTL-safe (logical properties like ms-/me-/ps-/pe-, start/end); WCAG AA contrast checked against the merged backgrounds, not only flat colours; responsive at 360/768/1024/1440.
+5. Component library (all Tailwind, all states: loading skeleton, empty, error, success): Button, Card, TrackRow, TrackCard, Modal (focus trap), Drawer, Tabs, Toast, Table, Chip, Toggle, Slider, Select, Tooltip, Progress, Avatar, Badge, EmptyState, ErrorState, Equalizer UI, Lyrics view, Waveform.
+6. Deliverable: docs/UI_GUIDE.md and a /dev/styleguide page showing every component, every merge type and every state in both themes, so the bot can screenshot and axe-scan it.
+
+PART 14: LISTENING EXPERIENCE
+1. Synced lyrics (karaoke view): lyrics come ONLY from user-provided text or admin-provided licensed text. Support LRC timestamp format with a simple editor to time lines while playing. NEVER fetch copyrighted lyrics from the internet. Highlight the current line, tap a line to seek, adjustable text size, RTL support for Arabic.
+2. Audio engine: Web Audio graph with 10-band equalizer plus presets (Flat, Bass boost, Vocal, Treble, Lo-fi, Custom saved per user), crossfade (0-12 s), gapless playback for local audio, volume normalisation, loudness meter. Previews from providers support crossfade where the browser allows. Document CORS limits honestly.
+3. Podcasts and audiobooks: shelf using free public RSS feeds (admin curates feeds; users can add an RSS URL, server fetches with timeout, size cap, SSRF protection blocking private/loopback IPs). Episode list, resume position, playback speed (0.5-3x), skip 15/30 s, mark played, download list excluded (stream only).
+4. Offline mode (PWA): manifest, service worker, installable. Cache app shell plus ONLY the user's own uploads and Creative Commons (Jamendo/admin-authorized) tracks. Never cache provider previews or commercial audio. Offline banner, cache size manager, clear cache button.
+5. Timers: sleep timer (fade out), alarm "Wake me with music" (pick playlist, time, fade-in; works while the page is open and, if the browser supports it, via notifications; state the limits clearly in the UI).
+Backend: tables for lyrics (track_id, lrc, source, rights_declared_by), eq_presets, podcast_feeds, episodes, episode_progress, alarms. Routes under /api/lyrics, /api/eq, /api/podcasts, /api/alarms with pydantic models, cursor pagination, size limits.
+
+PART 15: DISCOVERY AND AI
+1. AI playlist from a prompt ("rainy Hyderabad evening, Telugu and lo-fi"): parse prompt into mood, activity, language, genre, tempo range, era using local rules, optionally Ollama (clearly flagged when used or when falling back); candidates come from the catalogue via the hybrid recommender; show a "why" per track and let the user save, regenerate or tweak with chips. Never invent tracks that are not in the catalogue.
+2. Song story and artist bio: short summaries generated from public metadata fields only (MusicBrainz/Deezer/iTunes fields, Wikipedia summary via the public API with attribution). Label as auto-generated; cache with TTL; no hallucinated facts: if data is missing, say so.
+3. Mood-from-day: opt-in context (time of day, activity, weather by city) suggests a mix; user can always override.
+4. Lyrics meaning and translation: only for lyrics the user or admin supplied; use Ollama if available, otherwise a clear "translation unavailable offline" state; show original and translation side by side; mark as machine translation.
+5. Release and concert alerts: MusicBrainz (and Bandsintown only if its terms allow; check and document) for followed artists, rate limited with the required User-Agent, cached, offline-safe, in-app notifications with on/off setting.
+Backend: /api/ai/playlist, /api/artists/{id}/bio, /api/songs/{id}/story, /api/lyrics/{id}/translate, /api/alerts. Every external call goes through a provider layer with timeout, retry/backoff and fixture-based mocks for tests.
+
+PART 16: SOCIAL EXTENSIONS
+1. Listening streaks and badges: daily streak (user timezone-aware), badges (Explorer: 5 languages, Night owl, Marathon, Early bird, Curator, Social butterfly), badge shelf on the profile with opt-in visibility; define the rules in config/badges.json; awards are idempotent.
+2. Weekly friend challenges and games: "Guess the song" from a 5-second clip (clips cut server-side from LOCAL or Creative Commons audio only, or provider 30 s previews through the client), music quiz from catalogue metadata, "who knows the artist best" leaderboard among friends; per-round timers, anti-cheat basics (server-side answer check, answers never sent to the client before the round ends).
+3. Shareable profile and recap cards: generated image (SVG to PNG, server-side or canvas) of top artists or yearly recap with the merging backgrounds; only the user's opted-in data; share link with a revocable token.
+4. Comments and reactions on shared and collaborative playlists: threaded, length cap, sanitisation, report, delete own, moderator delete.
+5. Group chat per Jam or collaborative playlist: polling/SSE, message history cap, mute, leave, admin moderation; no HTML injection; rate limits.
+All of these respect the existing friends, block and privacy rules (IDOR-safe, blocked users excluded, opt-out honoured).
+
+PART 17: ARTIST PORTAL (THIRD ROLE)
+- New role "artist" with its own portal at /artist (separate layout, navigation and guards). Artists apply, admin approves (verification badge).
+- Artists can upload their OWN tracks with a rights declaration, create albums and EPs, edit metadata and cover art, set visibility (draft/scheduled/public), schedule a release date, and see analytics (plays, likes, saves, skips, top cities only if aggregated and anonymous, listener languages, follower growth, charts).
+- Uploaded tracks go through the same moderation queue as user submissions (configurable auto-approve for verified artists, with admin override and takedown).
+- Playlist cover generator: auto-artwork from the track palette using the merge styles; export PNG.
+- Embeddable player: /embed/{track_id} iframe page, only for tracks with redistribution rights; sandboxed, CSP, frame-ancestors allowlist configurable, rate limited, no tracking.
+- Backend: artist_profiles, applications, releases, analytics_daily aggregates; /api/artist/* routes with role guards; audit logging.
+
+PART 18: PLATFORM AND QUALITY
+1. Multi-device playback ("Connect"): device registry per user (name, last seen), transfer playback between devices, now-playing state shared via SSE/polling; state clearly that sync is approximate; stale device cleanup.
+2. Notifications: in-app notification centre plus optional email (SMTP via env vars, dry-run/log mode by default) and Web Push (VAPID keys via env, optional); per-type preferences, quiet hours, unsubscribe link; no sending without opt-in.
+3. Accessibility extras: screen-reader-friendly player (aria-live now-playing, labelled controls, keyboard shortcuts map with a help dialog), large-text mode, high-contrast mode, captions/visual feedback for voice commands, skip-to-content links.
+4. Admin analytics: retention (D1/D7/D30), most-skipped tracks, zero-result searches, language mix, provider health, error rates, top shares; CSV export; date-range filters; charts in pure SVG/Canvas.
+5. Backups and migration: scheduled SQLite backups using the online backup API (not file copy while open), retention policy, one-click restore in admin with confirmation, integrity check (PRAGMA integrity_check), versioned migrations with up/down scripts and a schema_version table.
+6. Multi-language UI: i18n with JSON catalogues for English, Hindi, Telugu, Arabic (full RTL layout) and Korean; language switcher; missing-key fallback to English with a logged warning; date/number formatting via Intl; fonts with proper script coverage (Noto families with fallbacks).
+7. Monetisation (optional, behind a feature flag, OFF by default): free vs premium plan limits (skips, quality, offline cache size), Stripe in TEST MODE only with webhook signature verification; no real payments; plan stored per user; admin can grant/revoke.
+
+PART 19: BACKEND QUALITY RULES FOR ALL NEW CODE
+- Pydantic models, consistent error format {error:{code,message}}, cursor pagination, input size limits, rate limits, indices, transactions on multi-table changes, idempotent writes where relevant.
+- Security: authorisation checked server-side on every route; IDOR checks; SSRF protection on every outbound URL (RSS, provider, avatar, webhook); CSP and security headers; upload validation by magic bytes; no secrets in responses or logs; email never exposed.
+- Feature flags in config for risky features (monetisation, push, email, embed, artist auto-approve).
+- OpenAPI docs complete with examples.
+
+PART 20: BOT-ONLY TESTING (NO HUMAN STEPS)
+Everything runs unattended with `python -m tests.run_all` (also RUN_TESTS_WINDOWS.bat, which installs requirements-dev.txt and Playwright browsers). Network calls are mocked with recorded fixtures in tests/fixtures/ so runs are deterministic and offline; a separate `-m live` marker runs tiny real calls and is marked skipped with a reason if the network is unavailable (never faked).
+Layers:
+1. API tests (pytest + TestClient, temp data dir) for EVERY new route: happy path, validation errors, 401/403, IDOR with three users, pagination edges, rate limits, oversized input, injection strings, idempotency. Include:
+   - Lyrics: LRC parser edge cases (bad timestamps, unicode, RTL), rights declaration required, no external lyrics fetch (assert no outbound call is made).
+   - EQ/audio settings persistence; crossfade bounds.
+   - Podcasts: RSS parsing with fixtures, malformed feed, huge feed, SSRF attempts (127.0.0.1, 10.x, 169.254.x, file://, DNS rebinding simulated), timeout handling, progress saving.
+   - Alarms: schedule logic with timezone and DST fixtures.
+   - AI playlist: deterministic parsing of EN/HI/TE/TA prompts into filters, only catalogue tracks returned, Ollama mocked success/timeout/absent with clear fallback labelling.
+   - Bio/story: no-data case returns an honest empty state; source attribution present.
+   - Alerts: MusicBrainz fixtures, rate-limit/User-Agent header asserted.
+   - Streaks/badges: boundary conditions around midnight and timezones, idempotent awards, privacy opt-in.
+   - Challenges: answers never leaked before the round ends, scoring, cheating attempts, friend-only leaderboard.
+   - Cards: share token revocation, opted-out data excluded.
+   - Comments/chat: XSS payload escaped, length caps, block rules, moderation delete.
+   - Artist portal: role guards, approval flow, rights declaration, scheduled release flips to public at the right time (use a fake clock), analytics aggregates match hand-computed fixture numbers, embed route only for rights-cleared tracks with correct CSP/frame headers.
+   - Connect: transfer between two simulated devices, stale cleanup.
+   - Notifications: preferences, quiet hours, email in dry-run mode captured not sent, push payload built but not sent, unsubscribe.
+   - Backups: backup file created while writes happen, integrity check passes, restore returns exact data (compare row hashes), migration up/down on a v1-style fixture DB.
+   - i18n: every key exists in all five languages or falls back with a warning; RTL flag set for Arabic.
+   - Monetisation: Stripe webhook signature valid/invalid, feature flag off means routes return 404.
+   - Admin analytics: computed on a hand-made dataset with known answers.
+2. Orphan and consistency checks: after every module run SQL checks for rows pointing at deleted tracks, users, playlists, rounds, devices, etc. Delete-account must remove every new table's rows (verify per table).
+3. Concurrency: threads hammering likes, chat posts, challenge answers, device transfers and backups simultaneously: no 5xx, no duplicates, no DB-locked errors.
+4. Playwright E2E (headless Chromium, desktop 1440x900 and mobile 390x844, dark and light, plus an Arabic RTL run): 
+   - styleguide page renders every merge type; screenshots saved; assert computed styles (animation-name, mix-blend-mode, backdrop-filter) exist; with prefers-reduced-motion emulated assert animations are none or paused.
+   - lyrics editor times a line and the karaoke view highlights it as currentTime advances.
+   - EQ changes alter the Web Audio node gains (read via exposed test hook); crossfade between two local tracks.
+   - PWA: service worker registers, app shell works with the network set offline, a local upload plays offline, a provider preview is NOT cached.
+   - AI playlist prompt to saved playlist; podcast add via fixture feed and resume position.
+   - Friends: two or three browser contexts for streaks/badges visibility, challenge round, shared-playlist comments and Jam chat.
+   - Artist portal: apply, admin approves, upload, schedule, appear in the user portal at the scheduled time (fake clock), embed page loads in an iframe on a test page.
+   - Connect: two contexts transfer playback.
+   - Language switch to Hindi, Telugu, Korean and Arabic (RTL layout checked via dir attribute and element bounding boxes).
+   - Fail on any console error, uncaught exception or failed network request (explicit allow-list only). Save screenshots, traces and video on failure to docs/test-artifacts/.
+5. Accessibility and visual: axe-core scans on every new page and modal (fail on serious/critical); contrast checks sampled on merged backgrounds; keyboard-only walkthrough of player, lyrics, EQ and modals; screenshot baselines with a documented diff tolerance.
+6. Performance smoke: landing and home LCP/CLS thresholds, animation frame rate sampling during merge backgrounds (report numbers), 50 concurrent API requests.
+7. Security tests: SSRF suite, XSS suite on every text field, upload magic-byte tests, embed clickjacking headers, role-escalation attempts between user/artist/moderator/admin, rate-limit bypass attempts.
+8. Self-healing loop: read failures, decide app bug vs test bug, fix real app bugs, re-run until green or a documented blocker. Never delete, skip or weaken a test to pass; never hard-code expected output to match current behaviour.
+9. Reporting: auto-generate docs/TEST_REPORT.md with command, environment, passed/failed/skipped (with reasons), coverage per module, bugs found/fixed, open issues, screenshot index, animation FPS numbers, and a per-feature table (Implemented / Partial / Missing and Verified / Unverified based only on tests that ran). Update FEATURE_STATUS_V2.md. Do not write "fully tested", "bug-free", "complete" or "100% Spotify".
+
+CONSTRAINTS
+- Never download or cache commercial provider audio; never fetch copyrighted lyrics; no scraping; no paid keys required (everything optional is behind env vars and degrades gracefully).
+- Original design and code; no Spotify assets, name or logo.
+- Runs on Windows with Python 3.11/3.12 via START_WINDOWS.bat; README lists all new env vars (SMTP, VAPID, Stripe test keys, SONIQ_OLLAMA_MODEL, SONIQ_JAMENDO_CLIENT_ID, feature flags).
+- Commit after each part. Order: Step 0, Part 13 (CSS system), 14, 15, 16, 17, 18 (backend plus UI together per part), then Part 20 tests, then a full clean re-run from a fresh checkout.
+
+FINAL OUTPUT
+1. Changes by file. 2. Real test output and TEST_REPORT.md contents. 3. Feature table with Verified/Unverified. 4. Screenshot index including the styleguide. 5. Known gaps and what the bot could not verify (real audio on physical devices, push delivery, real Stripe, other browsers, real multi-device latency, DST edge cases on real devices).

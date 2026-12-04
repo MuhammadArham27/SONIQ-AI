@@ -1,0 +1,65 @@
+ADDENDUM: TWO PORTALS (USER + ADMIN) AND SPOTIFY-STYLE FRIENDS SYSTEM
+Keep all earlier rules: legal audio sources only, no human testing (bot runs everything), real results only, don't break existing routes unless documented and tests updated.
+
+PART 10: TWO SEPARATE PORTALS
+Split the app into two clearly separate experiences with separate entry points, layouts, navigation and route guards.
+
+1. USER PORTAL (/app): listener experience
+   - Home shelves, search, library, playlists, queue, player, artists/albums, radio, recognition, recap, settings, My uploads (private), AND the new Friends area (Part 11).
+   - Users can listen, like, queue, build playlists, follow artists, upload private songs, report tracks. Users CANNOT add to or delete from the public catalogue (only their own private uploads, and they can submit those for admin approval).
+2. ADMIN PORTAL (/admin): management and listening console
+   - Separate login page (/admin/login) with its own branding, stricter rate limits, optional TOTP 2FA, short session lifetime, and audit logging of every sign-in.
+   - Sidebar: Dashboard, Catalogue (table + grid), Add songs, Trash, Moderation queue (reports + public submissions), Providers and sync, Users, Friends/abuse reports, Analytics, Audit log, Settings.
+   - Admin can ADD songs (authorized WAV upload with redistribution checkbox, provider import, bulk CSV/JSON with dry-run), EDIT metadata, DELETE (soft delete with required reason, restore, purge, bulk), and LISTEN: a full built-in player in the admin portal (play any catalogue track, queue, scrub, preview before publishing, waveform view, side-by-side metadata editor while playing).
+   - Role model: user, moderator (moderation only), admin (everything). Enforce server-side on every route (401/403), never by hiding buttons only.
+   - A user session must never open /admin pages, and an admin session in the user portal behaves as a normal user unless they switch via an explicit "Switch to admin" button.
+   - Shared design system (Tailwind) with distinct visual identity: user portal cinematic, admin portal dense and tool-like. Both responsive, dark/light, WCAG AA, keyboard accessible.
+
+PART 11: FRIENDS SYSTEM (AS COMPLETE AS SPOTIFY, ORIGINAL IMPLEMENTATION)
+Data model: friendships (requester, addressee, status pending/accepted/declined/blocked, timestamps), blocks, friend_invites (link/code), shares (sender, recipient, item type track/album/playlist/artist, message, created_at, read_at), friend_activity (opt-in), blends, jam_sessions, privacy settings per user. Add indexes and unique constraints (no duplicate pairs, no self-friending).
+
+Features:
+1. Find and connect
+   - Search users by username/handle (unique @handle chosen at signup, not email; email is never exposed). Send, cancel, accept, decline, remove friend. Block and unblock (blocked users cannot find, request, message, share with or view you). Invite link and QR code with expiry and single/multi-use option. Friend suggestions from mutual friends only (no contact scraping). Pending-requests badge.
+2. Friend profiles
+   - Public-to-friends profile: avatar, handle, top artists/genres (only if user allows), public playlists, "listening now" (if allowed), mutual friends, compatibility score, follow state. Profile visibility levels: everyone, friends only, private.
+3. Friend Activity feed (sidebar, like Spotify)
+   - Shows what friends are listening to now and recently (track, artist, playlist/context, "x minutes ago"), updating by polling or Server-Sent Events. STRICTLY OPT-IN per user, with a one-click "Private session" toggle that hides current listening temporarily, and per-friend mute/hide. Never shows private uploads, and never shows activity of users who disabled it.
+4. Sharing songs
+   - "Send to friend" from any track/album/playlist/artist menu: pick one or more friends, optional message, in-app inbox ("Shared with you") with unread state, play directly from the inbox, reply with a reaction (emoji) or a share-back, "Add to library/playlist/queue" actions. Shareable deep links (/t/{id}, /p/{id}) that open with login and respect visibility. Private uploads cannot be shared unless the owner explicitly picks "share with friend X" (then friends stream it, no download, revocable). Provider tracks are shared as references only.
+5. Linking and collaboration
+   - Collaborative playlists: invite friends as collaborators with roles (editor/viewer), see who added each track, activity log, remove collaborator, leave playlist.
+   - Blend: generate a shared playlist from two or more friends' tastes (use the hybrid recommender, show a "why" per track and a taste-match percentage), refreshed daily.
+   - Jam / listening together: host starts a session, friends join by invite, shared queue anyone can add to, host controls with guest permissions, synced playback via polling/SSE (state clearly that sync is approximate), leave/end, kick participant. Builds on the existing listening rooms.
+   - Friend compatibility: opt-in score from overlapping liked tracks/artists/genres (Jaccard + weighted), with explanation.
+6. Notifications and settings
+   - In-app notifications for requests, accepted requests, shares, collaborator invites, Jam invites; per-type on/off. Privacy settings page: who can send requests (everyone / friends of friends / nobody), who can share to me, show activity, show top artists, show playlists, block list management, "Download my social data", "Remove all friends".
+7. Safety and abuse prevention
+   - Rate limits on requests, shares and invites; max pending requests; message length cap with sanitization (no HTML/script injection, escape on render); report user/share to admin; admin can view reports, warn, suspend sharing for a user, and see an audit trail. No exposure of other users' emails, listening data or private tracks via any API response or error message (check for IDOR on every route).
+8. Cascades
+   - Unfriending removes access to shared private tracks, collaborative edits and Jam membership. Blocking removes pending requests and shares both ways. Deleting a track removes it from shares (shows "no longer available"). Deleting an account removes friendships, shares sent/received, activity, blends and Jam memberships (verify per table).
+
+API (REST, pydantic, error format {error:{code,message}}, cursor pagination):
+GET /api/users/search, POST /api/friends/requests, POST /api/friends/requests/{id}/accept|decline, DELETE /api/friends/{user_id}, POST/DELETE /api/blocks/{user_id}, GET /api/friends, GET /api/friends/activity, GET /api/users/{handle}, POST /api/shares, GET /api/shares/inbox, POST /api/shares/{id}/read, POST /api/playlists/{id}/collaborators, POST /api/blends, POST /api/jams, POST /api/jams/{id}/join|leave|queue, GET /api/friends/{id}/compatibility, POST /api/invites, POST /api/invites/{code}/redeem, POST /api/reports/user.
+
+UI (Tailwind, both themes, mobile and desktop): Friends page (tabs: Friends, Requests, Find people, Blocked), right sidebar Friend Activity, profile pages, Share modal with friend picker and message, Inbox, collaborator manager, Blend and Jam screens, Privacy settings. Designed loading, empty and error states, toasts, focus-trapped modals.
+
+PART 12: BOT-ONLY TESTS FOR PORTALS AND FRIENDS
+Run unattended with `python -m tests.run_all`; report real output only. Never weaken or delete a test to pass.
+1. Portal separation: user session gets 403 on every /api/admin/* route and cannot load /admin pages; admin and moderator permission matrix tested per route; admin login rate limit, 2FA flow (if enabled), short session expiry; user cannot add/delete public catalogue songs; admin can add, edit, delete, restore, purge and play any track (audio route returns valid bytes).
+2. Friends logic: request, accept, decline, cancel, duplicate request, self-request, request after block, remove friend, mutual friend suggestions, handle uniqueness and validation, email never present in any response (scan JSON for email patterns).
+3. Privacy and IDOR: with three users A, B, C (C stranger, D blocked), verify C cannot see A's activity, profile (if friends-only), playlists, shares or private uploads; blocked users get 404-style responses; Private session hides activity; opt-out hides activity; every friend/share/blend/jam route tested with another user's IDs for 403/404.
+4. Sharing: share track/album/playlist to one and many friends, non-friend share rejected, inbox unread/read, play from inbox, private upload share-with-friend then revoke, deleted track shows unavailable, message sanitization (XSS payload stored and rendered escaped), message length cap, rate limit.
+5. Collaboration: collaborator roles enforced (viewer cannot edit), added-by attribution, leave/remove, Blend generated from fixture listening data with a known expected overlap, taste-match score within a documented tolerance, Jam create/join/leave/kick, guest permissions, state sync polling returns consistent state for two simulated clients (state approximate sync clearly noted).
+6. Cascades and consistency: unfriend, block, track deletion, account deletion verified per table; orphan-detection SQL after every module; concurrency test (threads sending requests, accepting and unfriending simultaneously) yields no duplicates, no 5xx, no DB lock errors.
+7. Playwright E2E with multiple isolated browser contexts (User A, User B, Admin) on desktop and mobile, dark and light: A signs up with a handle, B signs up, A finds B, sends request, B accepts, A shares a track with a message, B sees the unread badge and inbox item, plays it (assert currentTime advances), B adds it to a collaborative playlist with A, A sees the update, B starts a Jam, A joins and both see the shared queue, A blocks B and B can no longer see A; admin logs in at /admin/login, adds a song, plays it in the admin player, deletes it, and the user portal reflects the removal (shared item shows "no longer available"). Fail on console errors and failed network requests; screenshots and video on failure into docs/test-artifacts/; axe-core scans on Friends page, Share modal, Inbox, Admin catalogue and Admin Add Song.
+8. Report: update docs/TEST_REPORT.md and FEATURE_STATUS_V2.md with a Verified/Unverified column from tests actually run, a friends-feature parity table versus Spotify (Implemented / Partial / Missing, with honest notes), bugs found and fixed, open issues. Do not write "fully complete", "bug-free" or "100% Spotify".
+
+CONSTRAINTS
+- Original code and design; do not copy Spotify's assets, name, logo or proprietary code.
+- No contact-book scraping, no external social login required, no tracking of users outside the app.
+- Social data stays on the local server; document retention and deletion.
+- Commit after each part. Work order: Step 0 inspection, Part 10 (portals), Part 11 (friends backend then UI), Part 12 (tests), then a full clean re-run.
+
+FINAL OUTPUT
+1. Changes by file. 2. Real test output and TEST_REPORT.md. 3. Feature parity table versus Spotify. 4. Screenshot index. 5. Known gaps and what the bot could not verify (real multi-device sync, push notifications, other browsers, load at scale).
